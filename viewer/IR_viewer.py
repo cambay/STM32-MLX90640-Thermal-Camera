@@ -25,7 +25,7 @@ class Viewer:
         while True:
 
             frame = self.parse_IR()
-            if not frame:
+            if frame is not None and frame.size > 0:
                 continue
     
             cv2.imshow("Viewer",frame) 
