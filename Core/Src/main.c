@@ -23,7 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "MLX90640_API.h"
-#include "MLX90460_Driver.h"
+#include "MLX90640_Driver.h"
 #include <stdbool.h>
 
 // @me PRIVATE INCLUDES GO HERE!!!!!

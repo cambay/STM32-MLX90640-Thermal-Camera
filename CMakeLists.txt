@@ -45,7 +45,7 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Drivers/Melexis_MLX90640/functions/MLX90640_API.c
-    Core/Src/MLX90460_Driver.c
+    Core/Src/MLX90640_Driver.c
 )
 
 # Add include paths

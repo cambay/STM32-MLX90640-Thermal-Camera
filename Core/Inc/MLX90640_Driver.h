@@ -1,5 +1,5 @@
-#ifndef MLX90460_Driver
-#define MLX90460_Driver
+#ifndef MLX90640_Driver
+#define MLX90640_Driver
 
 extern float result[768]; 
 

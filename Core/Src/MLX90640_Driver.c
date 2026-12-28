@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdint.h> 
 #include <stdbool.h> //<-- address 
-#include "MLX90460_Driver.h" //Custom driver I wrote 
+#include "MLX90640_Driver.h" //Custom driver I wrote 
 #include "MLX90640_API.h" //library written to simplify the temperature sensor acquisition 
 //#include "MLX90640_I2C_Driver.h"
 #include "MLX90640_I2C_Driver.h"
