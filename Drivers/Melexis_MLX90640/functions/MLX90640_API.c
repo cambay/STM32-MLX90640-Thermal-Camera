@@ -253,7 +253,7 @@ int MLX90640_ExtractParameters(uint16_t *eeData, paramsMLX90640 *mlx90640)
 }
 
 //------------------------------------------------------------------------------
-
+//! remember to come back here 
 int MLX90640_SetResolution(uint8_t slaveAddr, uint8_t resolution)
 {
     uint16_t controlRegister1;
@@ -294,7 +294,7 @@ int MLX90640_GetCurResolution(uint8_t slaveAddr)
 }
 
 //------------------------------------------------------------------------------
-
+//! remember to come back here too 
 int MLX90640_SetRefreshRate(uint8_t slaveAddr, uint8_t refreshRate)
 {
     uint16_t controlRegister1;

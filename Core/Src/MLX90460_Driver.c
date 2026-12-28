@@ -1,5 +1,6 @@
 #include <stdio.h>
-#include <stdbool.h>
+#include <stdint.h> 
+#include <stdbool.h> //<-- address 
 #include "MLX90460_Driver.h" //Custom driver I wrote 
 #include "MLX90640_API.h" //library written to simplify the temperature sensor acquisition 
 //#include "MLX90640_I2C_Driver.h"
@@ -9,6 +10,7 @@
 
 
 #define MLX_ADDR 0x33
+uint8_t slaveAddr = 0x33; 
 extern I2C_HandleTypeDef hi2c1; 
 uint16_t eeData[832]; //EEPROM data extracted from MLX90640
 uint32_t RR_delay = 0; //refresh rate delay//
@@ -52,22 +54,24 @@ void sensor_init(){
         HAL_I2C_Status = MLX90640_DumpEE(MLX_ADDR, eeData); 
     }
     while (HAL_I2C_Status < 0);   
+    MLX90640_ExtractParameters(eeData, &params);  
 }
 
-
 int sensor_read_frame(){
-    MLX90640_ExtractParameters(eeData, &params);  
     int status = MLX90640_GetFrameData(MLX_ADDR, frameData); 
     while(status < 0){
-        status = MLX90640_durationGetFrameData(MLX_ADDR, frameData); 
+        status = MLX90640_GetFrameData(MLX_ADDR, frameData); 
     }
     printf("Success. Proceed."); 
     float tr = MLX90640_GetTa(frameData, &params) - 8.0f; 
 	MLX90640_CalculateTo(frameData, &params, ε, tr, result); //calculates object temperature (Abs)
-    if(status == 0){
-        //subpage 1 logic 
-    }
-    else if(status == 1){
-        //subpage 2 logic
-    }
+    
+    return status; 
 }
+
+
+//use for display: 
+//for(int k =0; k < sizeof(result)/sizeof(result[0]); k++)
+// { 
+// 
+// } 

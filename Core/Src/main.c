@@ -17,11 +17,14 @@
   */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
-#include "main.h"
+
+#include "main.h" //<-- issue? 
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "MLX90640_API.h"
+#include "MLX90460_Driver.h"
+#include <stdbool.h>
 
 // @me PRIVATE INCLUDES GO HERE!!!!!
 // ! Diff kind of comment with new extension (warning)
@@ -51,6 +54,9 @@ SPI_HandleTypeDef hspi2;
 DMA_HandleTypeDef hdma_spi2_tx;
 
 UART_HandleTypeDef huart2;
+
+int subpageVal;
+uint8_t marker[4] = {0xAA, 0x55, 0xAA, 0x55};
 
 /* USER CODE BEGIN PV */
 
@@ -104,12 +110,24 @@ int main(void)
   MX_DMA_Init();
   MX_USART2_UART_Init();
 
+  MX_I2C1_Init(); //
+  MX_SPI2_Init();
+
+ /* USER CODE BEGIN 2 */ 
+  sensor_init(); //initiate the custom driver (I wrote)
+  
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
+  sensor_read_frame(); 
+  HAL_UART_Transmit(&huart2, marker, sizeof(marker), 100);
+  HAL_UART_Transmit(&huart2, (uint8_t *)result, sizeof(result), 500); 
+  
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
