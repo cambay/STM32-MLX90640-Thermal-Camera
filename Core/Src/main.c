@@ -56,10 +56,9 @@ DMA_HandleTypeDef hdma_spi2_tx;
 UART_HandleTypeDef huart2;
 
 int subpageVal;
-uint8_t marker[4] = {0xAA, 0x55, 0xAA, 0x55};
 
 /* USER CODE BEGIN PV */
-
+uint8_t marker[4] = {0xAA, 0x55, 0xAA, 0x55};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -123,6 +122,9 @@ int main(void)
   while (1)
   {
 
+  uint32_t speedTest = HAL_GetTick();
+
+  speedTest = HAL_GetTick();
   sensor_read_frame(); 
   HAL_UART_Transmit(&huart2, marker, sizeof(marker), 100);
   HAL_UART_Transmit(&huart2, (uint8_t *)result, sizeof(result), 500); 
