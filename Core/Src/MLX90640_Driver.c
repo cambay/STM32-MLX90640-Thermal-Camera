@@ -12,8 +12,7 @@
 #define MLX_ADDR 0x33
 uint8_t slaveAddr = 0x33; 
 extern I2C_HandleTypeDef hi2c1; 
-uint16_t eeData[832]; //EEPROM data extracted from MLX90640
-uint32_t RR_delay = 0; //refresh rate delay//
+uint16_t eeData[832]; //EEPROM data extracted from MLX90640 (size of the register)
 float result[768]; 
 static uint16_t frameData[834]; 
 static paramsMLX90640 params;
@@ -24,7 +23,7 @@ int MLX90640_I2CRead(uint8_t slaveAddr, uint16_t startAddress, uint16_t nMemAddr
     if(validated != HAL_OK){
         return -1; 
     }
-    //STM32 reads little endian & MLX sends over Big endian 
+    //STM32 reads little endian & MLX sends over Big endian //
     for(int j = 0; j < nMemAddressRead; j++){ 
         uint16_t swap = data[j] << 8 | data[j] >> 8;
         data[j] = swap; 
@@ -32,7 +31,6 @@ int MLX90640_I2CRead(uint8_t slaveAddr, uint16_t startAddress, uint16_t nMemAddr
     return 0; 
 }
 int MLX90640_I2CWrite(uint8_t slaveAddr, uint16_t writeAddress, uint16_t data){
-    //1111111122222222
     uint8_t highByte = data >> 8; 
     uint8_t lowByte = data; 
     uint8_t bytes[2]; 
@@ -46,8 +44,7 @@ int MLX90640_I2CWrite(uint8_t slaveAddr, uint16_t writeAddress, uint16_t data){
 }
 void sensor_init(){
     HAL_Delay(80); //Required DELAY after POR 
-    //MLX90640_SetRefreshRate();
-    HAL_Delay(RR_delay); 
+    MLX90640_SetRefreshRate(0x33, 0b100); //Set the refresh rate to 8Hz 
     int HAL_I2C_Status = MLX90640_DumpEE(MLX_ADDR, eeData); 
     do
     {
@@ -68,10 +65,3 @@ int sensor_read_frame(){
     
     return status; 
 }
-
-
-//use for display: 
-//for(int k =0; k < sizeof(result)/sizeof(result[0]); k++)
-// { 
-// 
-// } 

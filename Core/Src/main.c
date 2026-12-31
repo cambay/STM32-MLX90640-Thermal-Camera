@@ -17,8 +17,7 @@
   */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
-
-#include "main.h" //<-- issue? 
+#include "main.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -54,8 +53,6 @@ SPI_HandleTypeDef hspi2;
 DMA_HandleTypeDef hdma_spi2_tx;
 
 UART_HandleTypeDef huart2;
-
-int subpageVal;
 
 /* USER CODE BEGIN PV */
 uint8_t marker[4] = {0xAA, 0x55, 0xAA, 0x55};
@@ -108,11 +105,9 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_USART2_UART_Init();
-
-  MX_I2C1_Init(); //
+  MX_I2C1_Init();
   MX_SPI2_Init();
-
- /* USER CODE BEGIN 2 */ 
+  /* USER CODE BEGIN 2 */
   sensor_init(); //initiate the custom driver (I wrote)
   
   /* USER CODE END 2 */
@@ -122,9 +117,6 @@ int main(void)
   while (1)
   {
 
-  uint32_t speedTest = HAL_GetTick();
-
-  speedTest = HAL_GetTick();
   sensor_read_frame(); 
   HAL_UART_Transmit(&huart2, marker, sizeof(marker), 100);
   HAL_UART_Transmit(&huart2, (uint8_t *)result, sizeof(result), 500); 
@@ -278,7 +270,7 @@ static void MX_USART2_UART_Init(void)
 
   /* USER CODE END USART2_Init 1 */
   huart2.Instance = USART2;
-  huart2.Init.BaudRate = 115200;
+  huart2.Init.BaudRate = 921600;
   huart2.Init.WordLength = UART_WORDLENGTH_8B;
   huart2.Init.StopBits = UART_STOPBITS_1;
   huart2.Init.Parity = UART_PARITY_NONE;
@@ -381,7 +373,7 @@ void Error_Handler(void)
   }
   /* USER CODE END Error_Handler_Debug */
 }
-#ifdef USE_FULL_ASSERT //Checks pin input values ()
+#ifdef USE_FULL_ASSERT
 /**
   * @brief  Reports the name of the source file and the source line number
   *         where the assert_param error has occurred.
