@@ -33,14 +33,14 @@ If you'd rather configure it from scratch in STM32CubeMX: I2C1 on PB6 (SCL) and 
 
 Provided the parameters of 921600 Baud at 8Hz from the MLX90640, we can visualize the theoretical FPS under perfect conditions (I2C throughput, signal transmission, opencv) with the following graph: 
 
-! [](/docs/uart_theoretical_fps_delay.png) 
+![](/docs/uart_theoretical_fps_delay.png) 
 
 In practice, my sample capture of one entire frame showed approximately 3072bytes in ~33.6ms, which is roughly 0.8% off from the 33.33ms model! 
 
-! [](/docs/33.6ms_delay_actualized.png)
+![](/docs/33.6ms_delay_actualized.png)
 
 With the comparison of bits & frames visualized here: 
 
-! [](/docs/UART_frames_and_bits_openhantek.png)
+![](/docs/UART_frames_and_bits_openhantek.png)
 
 
